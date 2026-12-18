@@ -1,0 +1,123 @@
+@startuml FriendlyNeighbours_ClassDiagram
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+
+title FriendlyNeighbours - Class Diagram
+
+abstract class User {
+    - userId: int
+    - fullName: String
+    - email: String
+    - password: String
+    - phoneNumber: String
+    + login(): boolean
+    + logout(): void
+    + updateProfile(): void
+}
+
+class Administrator {
+    + addNeighbour(): void
+    + updateNeighbour(): void
+    + deactivateNeighbour(): void
+    + createBill(): void
+    + confirmPayment(): void
+    + rejectPayment(): void
+    + generateReport(): Report
+}
+
+class Neighbour {
+    - houseNumber: String
+    - address: String
+    + viewBills(): List<Bill>
+    + makePayment(): Payment
+    + viewPaymentHistory(): List<Payment>
+    + submitComplaint(): Complaint
+}
+
+class Bill {
+    - billId: int
+    - billingMonth: String
+    - amount: double
+    - dueDate: LocalDate
+    - status: String
+    + calculateTotal(): double
+    + calculateBalance(): double
+}
+
+class MeterReading {
+    - readingId: int
+    - previousReading: double
+    - currentReading: double
+    - consumption: double
+    + calculateConsumption(): double
+}
+
+class Payment {
+    - paymentId: int
+    - amount: double
+    - paymentDate: LocalDate
+    - status: String
+    - evidence: String
+    + submitPayment(): void
+    + confirmPayment(): void
+    + rejectPayment(): void
+}
+
+class Receipt {
+    - receiptId: int
+    - receiptNumber: String
+    - issueDate: LocalDate
+    + generateReceipt(): void
+}
+
+class BillingRate {
+    - rateId: int
+    - ratePerUnit: double
+    + updateRate(): void
+}
+
+class Notification {
+    - notificationId: int
+    - message: String
+    - dateCreated: LocalDate
+    - isRead: boolean
+    + send(): void
+    + markAsRead(): void
+}
+
+class Complaint {
+    - complaintId: int
+    - description: String
+    - dateSubmitted: LocalDate
+    - status: String
+    + submit(): void
+    + updateStatus(): void
+}
+
+class Report {
+    - reportId: int
+    - reportDate: LocalDate
+    + generate(): void
+}
+
+User <|-- Administrator
+User <|-- Neighbour
+
+Administrator --> Neighbour : manages
+Administrator --> Bill : creates
+Administrator --> Payment : reviews
+Administrator --> BillingRate : manages
+Administrator --> Report : generates
+
+Neighbour "1" --> "0..*" Bill : receives
+Neighbour "1" --> "0..*" Payment : makes
+Neighbour "1" --> "0..*" Complaint : submits
+Neighbour "1" --> "0..*" Notification : receives
+
+Bill "1" *-- "1..*" MeterReading : contains
+Bill --> BillingRate : uses
+Bill "1" <-- "0..*" Payment : paid through
+Payment "1" --> "0..1" Receipt : generates
+
+@enduml

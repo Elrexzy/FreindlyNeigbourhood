@@ -1,0 +1,72 @@
+@startuml
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle stickman
+
+title Use Case Diagram
+
+actor Administrator as Admin
+actor Neighbour as User
+
+rectangle "UtilityBillTracker" {
+
+    ' Administrator use cases
+    usecase "Manage Neighbours" as UC1
+    usecase "Manage Billing Rates" as UC2
+    usecase "Create Monthly Bills" as UC3
+    usecase "Record Meter Readings" as UC4
+    usecase "Review Payments" as UC5
+    usecase "Confirm Payment" as UC6
+    usecase "Reject Payment" as UC7
+    usecase "View All Balances" as UC8
+    usecase "Generate Financial Reports" as UC9
+    usecase "Send Payment Reminders" as UC10
+
+    ' Neighbour use cases
+    usecase "Manage Profile" as UC11
+    usecase "View Bills" as UC12
+    usecase "View Outstanding Balances" as UC13
+    usecase "Submit Payment" as UC14
+    usecase "Upload Payment Evidence" as UC15
+    usecase "View Payment History" as UC16
+    usecase "Download Receipt" as UC17
+    usecase "Submit Complaints" as UC18
+    usecase "Receive Notifications" as UC19
+
+    ' Shared use case
+    usecase "Register / Log In / Log Out" as UC20
+}
+
+' Administrator associations
+Admin -- UC1
+Admin -- UC2
+Admin -- UC3
+Admin -- UC5
+Admin -- UC8
+Admin -- UC9
+Admin -- UC10
+Admin -- UC20
+
+' Neighbour associations
+User -- UC11
+User -- UC12
+User -- UC13
+User -- UC14
+User -- UC16
+User -- UC17
+User -- UC18
+User -- UC19
+User -- UC20
+
+' Include relationships
+UC3 ..> UC4 : <<include>>
+UC5 ..> UC6 : <<include>>
+UC5 ..> UC7 : <<extend>>
+UC14 ..> UC15 : <<include>>
+UC16 ..> UC17 : <<extend>>
+
+@enduml
