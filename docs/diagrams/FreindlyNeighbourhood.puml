@@ -27,7 +27,7 @@ skinparam usecaseBorderThickness 2
 actor Neighbour as N
 actor Administrator as A
 
-rectangle "FriendlyNeighbourhood System UtilityBillTracker" {
+rectangle "UtilityBillTracker UseCaseDiagram" {
 
 
     usecase "Register" as UC1 #FFE2D6
