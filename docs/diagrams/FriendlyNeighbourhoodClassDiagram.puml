@@ -29,7 +29,7 @@ class User #DCEBFF {
 
 class Neighbour #DCEBFF {
     - String address
-    --#DDF5E5
+    --
     + viewProfile()
     + viewBills()
     + makePayment()
