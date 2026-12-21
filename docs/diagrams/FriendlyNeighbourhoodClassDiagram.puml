@@ -27,16 +27,16 @@ class User #DCEBFF {
     + logout()
 }
 
-class Neighbour #DDF5E5 {
+class Neighbour #DCEBFF {
     - String address
-    --
+    --#DDF5E5
     + viewProfile()
     + viewBills()
     + makePayment()
     + viewPaymentHistory()
 }
 
-class Administrator #EADFFF {
+class Administrator #DCEBFF{
     --
     + registerNeighbour()
     + updateNeighbourDetails()
@@ -46,7 +46,7 @@ class Administrator #EADFFF {
     + viewAllBills()
 }
 
-class Bill #FFF1C9 {
+class Bill #DCEBFF {
     - int billId
     - double amount
     - LocalDate dueDate
@@ -59,7 +59,7 @@ class Bill #FFF1C9 {
     + isPaid()
 }
 
-class Payment #FFE2D6 {
+class Payment #DCEBFF {
     - int paymentId
     - double amount
     - LocalDate paymentDate
