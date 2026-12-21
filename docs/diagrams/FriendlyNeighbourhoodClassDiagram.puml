@@ -1,67 +1,80 @@
 @startuml
 
-title UtilityBillTrackerClassDiagram
+title Utility Bill Class Diagram
+
+top to bottom direction
+
 hide circle
 skinparam classAttributeIconSize 0
 skinparam classFontStyle bold
 skinparam linetype ortho
-skinparam classBorderThickeness 9
-scale 1.3
-skinparam ArrowThickness 0.7
+skinparam nodesep 55
+skinparam ranksep 55
 
-
-skinparam backgroundColor #FAFBFF
-skinparam classFontColor #243247
-skinparam classBorderColor #64748B
-skinparam ArrowColor #64748B
-
+skinparam defaultFontColor #172033
+skinparam ArrowColor #172033
+skinparam ArrowThickness 1.2
+skinparam classBorderThickness 2
+scale 1.01
 
 class User #DCEBFF {
-    - userId : int
-    - name : String
-    - email : String
-    - password : String
-    + login() : boolean
-    + logout() : void
+    - int userId
+    - String name
+    - String email
+    - String password
+    --
+    + login()
+    + logout()
 }
 
-class Neighbour  {
-    - address : String
-    + viewBills() : void
-    + makePayment() : void
+class Neighbour #DDF5E5 {
+    - String address
+    --
+    + viewProfile()
+    + viewBills()
+    + makePayment()
+    + viewPaymentHistory()
 }
 
-class Administrator  {
-    + manageNeighbours() : void
-    + manageBills() : void
+class Administrator #EADFFF {
+    --
+    + registerNeighbour()
+    + updateNeighbourDetails()
+    + removeNeighbour()
+    + createBill()
+    + updateBill()
+    + viewAllBills()
 }
 
-class Bill  {
-    - billId : int
-    - amount : double
-    - status : String
-    + calculateBill() : double
+class Bill #FFF1C9 {
+    - int billId
+    - double amount
+    - LocalDate dueDate
+    - String status
+    --
+    + getAmount()
+    + getDueDate()
+    + calculateContribution()
+    + markAsPaid()
+    + isPaid()
 }
 
-class Payment  {
-    - paymentId : int
-    - amount : double
-    - date : String
-    + makePayment() : boolean
+class Payment #FFE2D6 {
+    - int paymentId
+    - double amount
+    - LocalDate paymentDate
+    - String status
+    --
+    + processPayment()
+    + verifyPayment()
+    + isSuccessful()
 }
-
 
 User <|-- Neighbour
 User <|-- Administrator
 
-
-Neighbour "1" -- "0..*" Bill : receives
-Neighbour "1" -- "0..*" Payment : makes
-Bill "1" -- "0..*" Payment : has
-
-
-Neighbour -[hidden]right- Administrator
-Bill -[hidden]right- Payment
-
+Neighbour --> Bill
+Neighbour --> Payment
+Bill --> Payment
 
 @enduml
