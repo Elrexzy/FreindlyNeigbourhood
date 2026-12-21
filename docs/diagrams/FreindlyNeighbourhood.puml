@@ -1,72 +1,55 @@
 @startuml
 
+
 left to right direction
+skinparam backgroundColor #17201
+skinparam defaultFontColor #243247
+skinparam ArrowColor #64748B
+skinparam ArrowThickness 0.7
+skinparam ArrowFontSize 10
+scale 1.3
 
-skinparam backgroundColor white
-skinparam shadowing false
-skinparam packageStyle rectangle
-skinparam actorStyle stickman
 
-title Use Case Diagram
-
-actor Administrator as Admin
-actor Neighbour as User
-
-rectangle "UtilityBillTracker" {
-
-    ' Administrator use cases
-    usecase "Manage Neighbours" as UC1
-    usecase "Manage Billing Rates" as UC2
-    usecase "Create Monthly Bills" as UC3
-    usecase "Record Meter Readings" as UC4
-    usecase "Review Payments" as UC5
-    usecase "Confirm Payment" as UC6
-    usecase "Reject Payment" as UC7
-    usecase "View All Balances" as UC8
-    usecase "Generate Financial Reports" as UC9
-    usecase "Send Payment Reminders" as UC10
-
-    ' Neighbour use cases
-    usecase "Manage Profile" as UC11
-    usecase "View Bills" as UC12
-    usecase "View Outstanding Balances" as UC13
-    usecase "Submit Payment" as UC14
-    usecase "Upload Payment Evidence" as UC15
-    usecase "View Payment History" as UC16
-    usecase "Download Receipt" as UC17
-    usecase "Submit Complaints" as UC18
-    usecase "Receive Notifications" as UC19
-
-    ' Shared use case
-    usecase "Register / Log In / Log Out" as UC20
+skinparam actor {
+    BackgroundColor #DCEBFF
+    BorderColor #64748B
+    FontColor #243247
 }
 
-' Administrator associations
-Admin -- UC1
-Admin -- UC2
-Admin -- UC3
-Admin -- UC5
-Admin -- UC8
-Admin -- UC9
-Admin -- UC10
-Admin -- UC20
+skinparam usecase {
+    BorderColor #64748B
+    FontColor #243247
+    BackgroundColor #DDF5E5
+}
 
-' Neighbour associations
-User -- UC11
-User -- UC12
-User -- UC13
-User -- UC14
-User -- UC16
-User -- UC17
-User -- UC18
-User -- UC19
-User -- UC20
+skinparam usecaseBorderThickness 2
 
-' Include relationships
-UC3 ..> UC4 : <<include>>
-UC5 ..> UC6 : <<include>>
-UC5 ..> UC7 : <<extend>>
-UC14 ..> UC15 : <<include>>
-UC16 ..> UC17 : <<extend>>
+actor Neighbour as N
+actor Administrator as A
+
+rectangle "FriendlyNeighbourhood System UtilityBillTracker" {
+
+
+    usecase "Register" as UC1 #FFE2D6
+    usecase "Login" as UC2 #FFE2D6
+    usecase "View Profile" as UC3 #FFE2D6
+    usecase "View Bills" as UC4 #FFE2D6
+    usecase "Make Payment" as UC5 #FFE2D6
+    usecase "View Payment History" as UC6 #FFE2D6
+
+    usecase "Manage Neighbours" as UC7 #EADFFF
+    usecase "Manage Bills" as UC8 #EADFFF
+}
+
+N -- UC1
+N -- UC2
+N -- UC3
+N -- UC4
+N -- UC5
+N -- UC6
+
+A -- UC2
+A -- UC7
+A -- UC8
 
 @enduml
