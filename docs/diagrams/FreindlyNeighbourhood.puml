@@ -1,55 +1,64 @@
 @startuml
 
+title FriendlyNeighbourhood Use Case Diagram
 
 left to right direction
-skinparam backgroundColor #17201
-skinparam defaultFontColor #243247
-skinparam ArrowColor #64748B
-skinparam ArrowThickness 0.7
-skinparam ArrowFontSize 10
-scale 1.3
 
-
-skinparam actor {
-    BackgroundColor #DCEBFF
-    BorderColor #64748B
-    FontColor #243247
-}
+skinparam backgroundColor #172033
+skinparam defaultFontColor #F1F5F9
+skinparam ArrowColor #CBD5E1
+skinparam ArrowThickness 1
+skinparam actorStyle awesome
 
 skinparam usecase {
+    BackgroundColor #DDF5E5
     BorderColor #64748B
     FontColor #243247
-    BackgroundColor #DDF5E5
 }
 
-skinparam usecaseBorderThickness 2
+skinparam rectangle {
+    BackgroundColor #172033
+    BorderColor #94A3B8
+    FontColor #F1F5F9
+}
 
 actor Neighbour as N
 actor Administrator as A
 
-rectangle "UtilityBillTracker UseCaseDiagram" {
+rectangle "FriendlyNeighbourhood System" {
 
 
-    usecase "Register" as UC1 #FFE2D6
-    usecase "Login" as UC2 #FFE2D6
-    usecase "View Profile" as UC3 #FFE2D6
-    usecase "View Bills" as UC4 #FFE2D6
+    usecase "Login" as UC1 #DCEBFF
+    usecase "Logout" as UC2 #DCEBFF
+
+    usecase "View Profile" as UC3
+    usecase "View Electricity Bills" as UC4 #FFF1C9
     usecase "Make Payment" as UC5 #FFE2D6
     usecase "View Payment History" as UC6 #FFE2D6
 
-    usecase "Manage Neighbours" as UC7 #EADFFF
-    usecase "Manage Bills" as UC8 #EADFFF
+    usecase "Register Neighbour" as UC7 #EADFFF
+    usecase "Update Neighbour Details" as UC8 #EADFFF
+    usecase "Remove Neighbour" as UC9 #EADFFF
+    usecase "Create Electricity Bill" as UC10 #FFF1C9
+    usecase "Update Electricity Bill" as UC11 #FFF1C9
+    usecase "View All Bills" as UC12 #FFF1C9
 }
 
-N -- UC1
-N -- UC2
-N -- UC3
-N -- UC4
-N -- UC5
-N -- UC6
 
-A -- UC2
-A -- UC7
-A -- UC8
+N --> UC1
+N --> UC2
+N --> UC3
+N --> UC4
+N --> UC5
+N --> UC6
+
+A --> UC1
+A --> UC2
+A --> UC7
+A --> UC8
+A --> UC9
+A --> UC10
+A --> UC11
+A --> UC12
 
 @enduml
